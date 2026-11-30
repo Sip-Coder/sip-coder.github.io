@@ -4,36 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#020d1f" />
-  <title>NOC Portal — Leave Us The Hell Alone™</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <title>Sip Coder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    /* Sipopedia-inspired tokens: deep navy, gold kickers, cyan outlines, Outfit type */
     :root {
       --ink: #cde1ee;
       --ink-soft: #d3e4ee;
       --muted: #a9c4c9;
       --gold: #f2c877;
       --gold-soft: #f3dfb8;
-      --gold-line: rgba(240, 205, 132, 0.62);
       --cream: #fff1d1;
       --cyan: #9fdaf5;
       --cyan-bright: #d9f7ff;
       --teal: #66c7b7;
       --navy: #020d1f;
       --panel: linear-gradient(155deg, rgba(13, 22, 28, 0.95), rgba(11, 18, 24, 0.95));
-      --panel-header: linear-gradient(145deg, rgba(18, 28, 36, 0.94), rgba(13, 22, 30, 0.92));
-      --appbar-bg: rgba(5, 18, 30, 0.94);
       --line: rgba(159, 218, 245, 0.24);
-      --line-strong: rgba(159, 218, 245, 0.4);
       --card-line: rgba(153, 181, 199, 0.32);
-      --wine: #7d241d;
-      --green: #66c7b7;
       --shadow: 0 14px 22px rgba(4, 11, 18, 0.24);
-      --appbar-shadow: 0 14px 34px rgba(0, 7, 18, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
     }
 
     html { font-size: 16px; }
@@ -59,7 +49,6 @@
       position: relative;
     }
 
-    /* Upper starfield + faint cyan grid */
     body::before {
       content: "";
       pointer-events: none;
@@ -84,7 +73,6 @@
         72px 72px, 72px 72px;
     }
 
-    /* Perspective floor grid, matching the Sipopedia lobby */
     body::after {
       content: "";
       pointer-events: none;
@@ -132,294 +120,50 @@
       z-index: 1;
       width: min(1120px, 100%);
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 28px 16px 48px;
     }
 
     @media (min-width: 720px) {
-      .page { padding: 28px 24px 64px; }
-    }
-
-    .appbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 20px;
-      background:
-        linear-gradient(135deg, rgba(237, 212, 168, 0.08), transparent 24%, rgba(102, 199, 183, 0.08)),
-        var(--appbar-bg);
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      box-shadow: var(--appbar-shadow);
-      padding: 10px 14px;
-      margin-bottom: 22px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--cream);
-      min-height: 44px;
-    }
-
-    .brand:hover,
-    .brand:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
-      border-radius: 10px;
-    }
-
-    .seal {
-      width: 38px;
-      height: 38px;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .wordmark {
-      display: block;
-      height: 21px;
-      width: auto;
-    }
-
-    .appbar-loc {
-      text-align: right;
-      margin-left: auto;
-    }
-
-    .kicker,
-    .appbar-loc .kicker,
-    .repos-group,
-    .status-label,
-    .rules h2,
-    .repos h2,
-    .featured-card .kicker {
-      font-family: Outfit, "Trebuchet MS", sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 0;
-    }
-
-    .appbar-loc .kicker { color: var(--gold-soft); letter-spacing: 0.14em; }
-    .appbar-loc strong {
-      display: block;
-      color: var(--cream);
-      font-family: "Space Grotesk", Outfit, sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .alert-bar {
-      background: linear-gradient(135deg, rgba(125, 36, 29, 0.92), rgba(125, 36, 29, 0.78));
-      color: var(--cream);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      text-align: center;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(237, 212, 168, 0.42);
-      margin-bottom: 22px;
-    }
-
-    .hero {
-      text-align: center;
-      background: var(--panel-header);
-      border: 1px solid var(--card-line);
-      border-radius: 16px;
-      padding: 1.2rem 1.2rem 1.3rem;
-      margin-bottom: 18px;
+      .page { padding: 40px 24px 72px; }
     }
 
     h1 {
       font-family: "Space Grotesk", Outfit, sans-serif;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.12;
-      text-wrap: balance;
-      margin: 0 0 6px;
-    }
-
-    .byline {
-      color: var(--muted);
-      font-weight: 400;
-      margin-bottom: 10px;
-      font-size: 0.95rem;
-    }
-
-    .subtitle {
-      color: var(--ink);
-      font-size: 1rem;
-      max-width: 46rem;
-      margin: 0 auto;
-    }
-
-    .repos-jump {
-      margin: 14px auto 0;
-      font-size: 0.95rem;
-    }
-
-    .repos-jump a {
-      color: var(--cyan-bright);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .repos-jump a:hover,
-    .repos-jump a:focus-visible {
-      color: var(--gold);
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
-    }
-
-    .status-grid,
-    .meme-grid,
-    .repos-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .meme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .repos-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (min-width: 960px) {
-      .status-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .meme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .status-box,
-    .card,
-    .rules,
-    .repos,
-    .featured-card,
-    .interactive-zone,
-    .repo-card {
-      background: var(--panel);
-      border: 1px solid var(--card-line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .status-box { padding: 14px 16px; text-align: left; }
-    .status-label { margin-bottom: 6px; display: block; }
-    .status-val {
-      font-family: "Space Grotesk", Outfit, sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
-
-    .red { color: #f0a090; }
-    .yellow { color: var(--gold); }
-    .green { color: var(--teal); }
-
-    .card { padding: 12px; overflow: hidden; }
-    .card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #091119;
-    }
-    .card p {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-    }
-
-    .rules {
-      text-align: left;
-      padding: 20px 22px;
-      margin: 18px 0;
-      border-left: 4px solid var(--gold);
-    }
-
-    .rules h2 { margin-bottom: 12px; font-size: 0.8rem; }
-    .rules ul { padding-left: 1.15rem; }
-    .rules li { margin-bottom: 10px; color: var(--ink); }
-    .rules strong { color: var(--cream); }
-
-    .featured-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-      padding: 20px 22px;
-      margin: 18px 0 0;
-      border-color: var(--gold-line);
-      background:
-        radial-gradient(circle at 8% 0, rgba(237, 212, 168, 0.14), transparent 42%),
-        var(--panel);
-    }
-
-    .featured-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .featured-brand .seal { width: 48px; height: 48px; }
-    .featured-brand .wordmark { height: 28px; }
-
-    .featured-card h3 {
-      font-family: "Space Grotesk", Outfit, sans-serif;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
       font-weight: 700;
       color: var(--gold-soft);
-      line-height: 1.2;
-    }
-
-    .featured-card p.featured-desc {
-      color: var(--ink);
-      font-size: 1rem;
-      max-width: 40rem;
-    }
-
-    .featured-card .repo-links { margin-top: 4px; }
-
-    .repos {
-      text-align: left;
-      padding: 20px 22px;
-      margin: 16px 0 18px;
-    }
-
-    .repos h2 {
-      font-size: 0.8rem;
-      margin-bottom: 8px;
-    }
-
-    .repos-lead {
-      color: var(--ink);
-      font-size: 0.95rem;
+      letter-spacing: 0.02em;
       margin-bottom: 8px;
     }
 
     .repos-status {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
       min-height: 1.4em;
-      margin-top: 4px;
+      margin-bottom: 18px;
     }
 
     .repos-status-ok { color: var(--teal); }
     .repos-status-pending { color: var(--gold); }
     .repos-status-error { color: #f0a090; }
 
-    .repos-list { margin-top: 16px; }
+    .repos-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .repos-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     .repos-group {
       grid-column: 1 / -1;
+      font-family: Outfit, "Trebuchet MS", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--gold);
       margin: 8px 0 0;
       padding-top: 8px;
@@ -433,6 +177,10 @@
     }
 
     .repo-card {
+      background: var(--panel);
+      border: 1px solid var(--card-line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
@@ -468,9 +216,7 @@
       margin-top: 4px;
     }
 
-    .repo-link,
-    #runaway-btn,
-    #send-btn {
+    .repo-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -483,8 +229,7 @@
       font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
-      cursor: pointer;
-      transition: filter 0.14s, background 0.14s, border-color 0.14s, transform 0.12s;
+      transition: filter 0.14s, background 0.14s, border-color 0.14s;
     }
 
     .repo-link-live {
@@ -501,11 +246,7 @@
     }
 
     .repo-link:hover,
-    .repo-link:focus-visible,
-    #runaway-btn:hover,
-    #runaway-btn:focus-visible,
-    #send-btn:hover,
-    #send-btn:focus-visible {
+    .repo-link:focus-visible {
       filter: brightness(1.06);
       outline: 3px solid rgba(159, 218, 245, 0.92);
       outline-offset: 3px;
@@ -516,103 +257,8 @@
       color: var(--muted);
     }
 
-    .interactive-zone {
-      margin-top: 8px;
-      padding: 22px;
-      position: relative;
-      min-height: 200px;
-      text-align: center;
-    }
-
-    .interactive-zone h3 {
-      font-family: "Space Grotesk", Outfit, sans-serif;
-      color: var(--gold-soft);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .interactive-zone p { margin: 10px 0; color: var(--ink); }
-
-    #runaway-btn {
-      background: linear-gradient(120deg, #185552, #185552 64%, #8b4513 100%);
-      color: var(--cream);
-      border-color: rgba(237, 212, 168, 0.45);
-      position: relative;
-      margin-top: 15px;
-      animation: pulseBtn 1.8s infinite alternate;
-    }
-
-    @keyframes pulseBtn {
-      0% { box-shadow: 0 0 10px rgba(24, 85, 82, 0.6); }
-      100% { box-shadow: 0 0 22px rgba(242, 200, 119, 0.45); }
-    }
-
-    .flashy-prompt {
-      display: inline-block;
-      background: rgba(8, 25, 38, 0.78);
-      border: 1px dashed var(--gold-line);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin: 10px 0;
-      color: var(--gold);
-    }
-
-    .shredder-box {
-      margin-top: 30px;
-      padding-top: 22px;
-      border-top: 1px dashed var(--line);
-    }
-
-    input[type="text"] {
-      padding: 12px;
-      width: 68%;
-      max-width: 420px;
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      background: rgba(8, 25, 38, 0.78);
-      color: var(--cyan-bright);
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    #send-btn {
-      color: #102934;
-      background: linear-gradient(115deg, #f8e6b4, #e6be67);
-      border-color: #ffe7a8;
-      margin-left: 8px;
-      animation: pulseBtn 1.8s infinite alternate;
-    }
-
-    #status-msg {
-      margin-top: 15px;
-      font-weight: 700;
-      color: var(--gold);
-      min-height: 24px;
-    }
-
-    footer {
-      margin-top: 22px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
     @media (max-width: 640px) {
-      .page { padding: 14px 12px 36px; }
-      .appbar, .hero, .rules, .repos, .featured-card, .interactive-zone {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-      .appbar-loc { text-align: left; margin-left: 0; width: 100%; }
-      .shredder-box input[type="text"],
-      .shredder-box #send-btn {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        margin: 8px 0 0 0;
-      }
+      .page { padding: 20px 12px 40px; }
     }
   </style>
 </head>
@@ -621,107 +267,16 @@
   <span class="shooting-star" aria-hidden="true"></span>
   <span class="shooting-star" aria-hidden="true"></span>
 
-  <div class="page">
-    <header class="appbar">
-      <a class="brand" href="https://sipopedia.com/">
-        <img class="seal" src="assets/sip-studies-logo.webp" width="38" height="38" alt="" />
-        <img class="wordmark" src="assets/sip-studies-wordmark.webp" alt="Sip Studies" />
-      </a>
-      <p class="appbar-loc">
-        <span class="kicker">Sip Coder</span>
-        <strong>Public inventory</strong>
-      </p>
-    </header>
-
-    <div class="alert-bar">
-      🚨 Critical Alert: Network Operations Sanity At 0% — Do Not Ping Us 🚨
-    </div>
-
-    <section class="hero">
-      <h1>NOC: Leave Us The Hell Alone</h1>
-      <p class="byline">by Mike E</p>
-      <p class="subtitle">
-        Welcome to Network Operations. Yes, we know the Wi-Fi is slow. No, it is not DNS. (Okay, it's probably DNS.)
-      </p>
-      <p class="repos-jump"><a href="#repositories">Jump to public repository inventory</a></p>
-    </section>
-
-    <div class="status-grid">
-      <div class="status-box">
-        <div class="status-label">Core Routers</div>
-        <div class="status-val green">● ONLINE (Barely)</div>
-      </div>
-      <div class="status-box">
-        <div class="status-label">DNS Servers</div>
-        <div class="status-val yellow">▲ SUSPICIOUS</div>
-      </div>
-      <div class="status-box">
-        <div class="status-label">NOC Patience</div>
-        <div class="status-val red">✖ 404 NOT FOUND</div>
-      </div>
-      <div class="status-box">
-        <div class="status-label">Coffee Supply</div>
-        <div class="status-val red">▼ CRITICAL LOW</div>
-      </div>
-    </div>
-
-    <div class="meme-grid" style="margin-top: 14px;">
-      <div class="card">
-        <img src="https://dubbingai.io/blog/images/blog/2026/f0604ff0164d4074ad3690d66f97b47d.jpg" alt="This is fine meme" />
-        <p>Live webcam feed of the NOC every Friday at 4:59 PM.</p>
-      </div>
-      <div class="card">
-        <img
-          src="https://i.redd.it/vu1h4dhgp5xf1.png"
-          alt="DNS My Arch Nemesis meme"
-          style="object-fit: contain; background-color: #000000;"
-        />
-        <p>Our root cause analysis for 99.9% of all outages.</p>
-      </div>
-      <div class="card">
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOOABWil2hzVtsK619mWV4fTxBKqUJNgfRNuX3FN7vfoF2jaATxWCjviqj&s=10"
-          alt="Have you tried turning it off and on again meme"
-          style="object-fit: contain; background-color: #000000;"
-        />
-        <p>Standard NOC Tier-1 troubleshooting methodology.</p>
-      </div>
-    </div>
-
-    <div class="rules">
-      <h2>// Mandatory Pre-Ping Checklist</h2>
-      <ul>
-        <li><strong>Step 1:</strong> Did you reboot it? No, closing your laptop lid does not count.</li>
-        <li><strong>Step 2:</strong> Did you check if your Ethernet cable is plugged in, or did you kick it under your desk again?</li>
-        <li><strong>Step 3:</strong> Did you submit a ticket, or did you walk straight up to our glass window and wave like we're zoo animals?</li>
-        <li><strong>Step 4:</strong> If it is NOT a P1 outage, packet loss, or free donuts—<strong>leave us the hell alone</strong>.</li>
-      </ul>
-    </div>
-
-    <article class="featured-card" aria-labelledby="featured-sipopedia-heading">
-      <p class="kicker">Flagship</p>
-      <div class="featured-brand">
-        <img class="seal" src="assets/sip-studies-logo.webp" width="48" height="48" alt="" />
-        <img class="wordmark" src="assets/sip-studies-wordmark.webp" alt="Sip Studies" />
-      </div>
-      <h3 id="featured-sipopedia-heading">Sipopedia.com</h3>
-      <p class="featured-desc">The Sip Studies flagship — beverage knowledge, tasting practice, and the Academy.</p>
-      <div class="repo-links">
-        <a class="repo-link repo-link-live" href="https://sipopedia.com/">Live site</a>
-      </div>
-    </article>
-
-    <section class="repos" id="repositories" aria-labelledby="repos-heading">
-      <h2 id="repos-heading">// Public Repository Inventory</h2>
-      <p class="repos-lead">Public Sip-Coder projects, loaded live from GitHub. If a repository is switched between public and private, this list updates on its own.</p>
-      <p id="repos-status" class="repos-status" role="status">Syncing public inventory from GitHub…</p>
-      <div id="repos-list" class="repos-list"></div>
-<noscript>
-        <p class="repos-status">JavaScript is off, so this is a static snapshot rather than the live GitHub list.</p>
-        <div class="repos-list">
-        <h3 class="repos-group">Live sites</h3>
+  <main class="page">
+    <h1>Repositories</h1>
+    <p id="repos-status" class="repos-status" role="status">Syncing public inventory from GitHub…</p>
+    <div id="repos-list" class="repos-list"></div>
+    <noscript>
+      <p class="repos-status">JavaScript is off, so this is a static snapshot rather than the live GitHub list.</p>
+      <div class="repos-list">
+        <h2 class="repos-group">Live sites</h2>
         <article class="repo-card">
-          <h4 class="repo-name">zion-ai-preview</h4>
+          <h3 class="repo-name">zion-ai-preview</h3>
           <p class="repo-desc">Preview deployment of Zion AI. Not the live site.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/zion-ai-preview/">Live site</a>
@@ -729,7 +284,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">adult-101</h4>
+          <h3 class="repo-name">adult-101</h3>
           <p class="repo-desc">Adult 101: one LMS-style hub teaching young adults practical life skills</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/adult-101/">Live site</a>
@@ -737,7 +292,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">Sip-Stack</h4>
+          <h3 class="repo-name">Sip-Stack</h3>
           <p class="repo-desc">Sip Studies Ai Edu teaching stack — Water to Wine experience charts and Source curriculum</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/Sip-Stack/">Live site</a>
@@ -745,7 +300,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">bullish-young</h4>
+          <h3 class="repo-name">bullish-young</h3>
           <p class="repo-desc">Bullish Young — AI equity research desk (static, hourly Yahoo data)</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/bullish-young/">Live site</a>
@@ -753,7 +308,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">opportunity-board-web</h4>
+          <h3 class="repo-name">opportunity-board-web</h3>
           <p class="repo-desc">Live Opportunity Board Pages host (password-gated app)</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/opportunity-board-web/">Live site</a>
@@ -761,7 +316,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">frontier-ai-scorecard</h4>
+          <h3 class="repo-name">frontier-ai-scorecard</h3>
           <p class="repo-desc">Biweekly frontier AI model capabilities scorecard</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/frontier-ai-scorecard/">Live site</a>
@@ -769,7 +324,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">Poteto-Stack</h4>
+          <h3 class="repo-name">Poteto-Stack</h3>
           <p class="repo-desc">Wine production statechart test — pstack /statechart learning from Lauren (@poteto)</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/Poteto-Stack/">Live site</a>
@@ -777,7 +332,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">airnd-preview</h4>
+          <h3 class="repo-name">airnd-preview</h3>
           <p class="repo-desc">Unlisted design preview of Ai.Edu PR #1</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/airnd-preview/">Live site</a>
@@ -785,7 +340,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">Zen-Noise</h4>
+          <h3 class="repo-name">Zen-Noise</h3>
           <p class="repo-desc">Repository for https://replit.com/@SipStudies/Zen-Noise</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://replit.com/@SipStudies/Zen-Noise">Live site</a>
@@ -793,7 +348,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">jy-dash</h4>
+          <h3 class="repo-name">jy-dash</h3>
           <p class="repo-desc repo-desc-empty">No description provided.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/jy-dash/">Live site</a>
@@ -801,7 +356,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">zisel-jewelry</h4>
+          <h3 class="repo-name">zisel-jewelry</h3>
           <p class="repo-desc repo-desc-empty">No description provided.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/zisel-jewelry/">Live site</a>
@@ -809,7 +364,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">sip-guilds</h4>
+          <h3 class="repo-name">sip-guilds</h3>
           <p class="repo-desc">Sip Studies beverage guild crawler — WebGL demo</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/sip-guilds/">Live site</a>
@@ -817,7 +372,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">gtm-planner</h4>
+          <h3 class="repo-name">gtm-planner</h3>
           <p class="repo-desc repo-desc-empty">No description provided.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/gtm-planner/">Live site</a>
@@ -825,7 +380,7 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">Application</h4>
+          <h3 class="repo-name">Application</h3>
           <p class="repo-desc">Jonathan Yu resume portfolio application site</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://sip-coder.github.io/Application/">Live site</a>
@@ -833,146 +388,45 @@
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">Biz-Bookkeeper</h4>
+          <h3 class="repo-name">Biz-Bookkeeper</h3>
           <p class="repo-desc">Repository for https://replit.com/@SipStudies/Biz-Bookkeeper</p>
           <div class="repo-links">
             <a class="repo-link repo-link-live" href="https://replit.com/@SipStudies/Biz-Bookkeeper">Live site</a>
             <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Biz-Bookkeeper">Code</a>
           </div>
         </article>
-        <h3 class="repos-group">Code</h3>
+        <h2 class="repos-group">Code</h2>
         <article class="repo-card">
-          <h4 class="repo-name">Rose-Quartz</h4>
+          <h3 class="repo-name">Rose-Quartz</h3>
           <p class="repo-desc repo-desc-empty">No description provided.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Rose-Quartz">Code</a>
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">jonathan-yu-application-demo</h4>
+          <h3 class="repo-name">jonathan-yu-application-demo</h3>
           <p class="repo-desc repo-desc-empty">No description provided.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/jonathan-yu-application-demo">Code</a>
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">sunset-in-monaco-rpg</h4>
+          <h3 class="repo-name">sunset-in-monaco-rpg</h3>
           <p class="repo-desc">a murder mystery developed by vulns</p>
           <div class="repo-links">
             <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/sunset-in-monaco-rpg">Code</a>
           </div>
         </article>
         <article class="repo-card">
-          <h4 class="repo-name">Coffee-Index</h4>
+          <h3 class="repo-name">Coffee-Index</h3>
           <p class="repo-desc repo-desc-empty">No description provided.</p>
           <div class="repo-links">
             <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Coffee-Index">Code</a>
           </div>
         </article>
-        </div>
-      </noscript>
-    </section>
-
-    <div class="interactive-zone">
-      <h3>Think Your Issue Requires Immediate NOC Escalation?</h3>
-      <div>
-        <p style="margin: 10px 0;">👇 CLICK BELOW TO PAGE THE ON-CALL NETWORK ENGINEER: 👇</p>
       </div>
-      <button type="button" id="runaway-btn">🚨 Page On-Call Engineer 🚨</button>
-
-      <div class="shredder-box">
-        <div>
-          <p style="margin: 10px 0;">⚡ OR SUBMIT AN "URGENT P1 TICKET" DIRECTLY TO <code>/dev/null</code>: ⚡</p>
-        </div>
-        <input type="text" id="ticket-input" placeholder="e.g., 'Hey quick question, is the internet down?'" />
-        <button type="button" id="send-btn" onclick="shredTicket()">🔥 Open P1 Ticket</button>
-        <div id="status-msg"></div>
-      </div>
-    </div>
-
-    <footer>
-      Ping 127.0.0.1 if you want someone who cares • NOC Layer 8 Defense System
-    </footer>
-  </div>
-
-<script>
-    const btn = document.getElementById('runaway-btn');
-    let dodgeCount = 0;
-
-    const excuses = [
-      "NOPE! Not the network!",
-      "Did you clear your cache?!",
-      "Submit a ServiceNow ticket!",
-      "100% Packet Loss!",
-      "Have you tried rebooting?!",
-      "READ-ONLY FRIDAY!",
-      "It's DNS! Ask SysAdmin!",
-      "BGP Flapping — Busy!",
-      "Layer 8 Error Detected!",
-      "Error 418: I'm a teapot!",
-      "Nice try, buddy!",
-      "Go wave at someone else!"
-    ];
-
-    function goCrazy() {
-      dodgeCount++;
-
-      // Break out of the box and teleport anywhere on the visible screen
-      btn.style.position = 'fixed';
-      btn.style.zIndex = '9999';
-      btn.style.transition = 'all 0.08s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-
-      const maxX = window.innerWidth - btn.offsetWidth - 30;
-      const maxY = window.innerHeight - btn.offsetHeight - 30;
-      const randomX = Math.max(15, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(15, Math.floor(Math.random() * maxY));
-
-      // Random spin and scale chaos
-      const randomRotate = Math.floor(Math.random() * 50) - 25;
-      const randomScale = (Math.random() * 0.45 + 0.75).toFixed(2);
-
-      btn.style.left = `${randomX}px`;
-      btn.style.top = `${randomY}px`;
-      btn.style.margin = '0';
-      btn.style.transform = `rotate(${randomRotate}deg) scale(${randomScale})`;
-
-      // Flash warning colors
-      const colors = ['#da3633', '#d29922', '#8957e5', '#f0883e', '#ff0055'];
-      btn.style.backgroundColor = colors[dodgeCount % colors.length];
-      btn.style.boxShadow = '0 0 20px rgba(255, 123, 114, 0.9)';
-
-      // Cycle excuses and show dodge counter
-      const excuse = excuses[Math.floor(Math.random() * excuses.length)];
-      btn.textContent = `🚨 ${excuse} (Dodged: ${dodgeCount})`;
-    }
-
-    // Dodge on mouse hover, mouse approach, and mobile touch
-    btn.addEventListener('mouseover', goCrazy);
-    btn.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      goCrazy();
-    });
-
-    // Fallback if someone uses Tab + Enter on their keyboard
-    btn.addEventListener('click', () => {
-      alert("🚨 ACCESS DENIED: Keyboard tabbing detected! Your incident has been downgraded to P5 and scheduled for Q4 2029.");
-      goCrazy();
-    });
-
-    function shredTicket() {
-      const input = document.getElementById('ticket-input');
-      const status = document.getElementById('status-msg');
-      const ticketNum = Math.floor(100000 + Math.random() * 900000);
-      if (!input.value.trim()) {
-        status.textContent = "Error 400: Empty packet. Even better, keep it silent.";
-        return;
-      }
-      status.textContent = `🗑️ Ticket #INC${ticketNum} ("${input.value}") routed to /dev/null and closed as 'User Error'.`;
-      input.value = "";
-    }
-  </script>
-
-
+    </noscript>
+  </main>
 
   <script>
     (function () {
@@ -1058,18 +512,16 @@
 
       function card(repo) {
         const article = el('article', { className: 'repo-card' });
-        article.appendChild(el('h4', { className: 'repo-name', text: repo.name }));
+        article.appendChild(el('h3', { className: 'repo-name', text: repo.name }));
         const descText = (repo.description || '').trim();
-        const desc = el('p', {
+        article.appendChild(el('p', {
           className: descText ? 'repo-desc' : 'repo-desc repo-desc-empty',
           text: descText || 'No description provided.'
-        });
-        article.appendChild(desc);
+        }));
         const links = el('div', { className: 'repo-links' });
         const site = liveUrl(repo);
         if (site) {
-          const a = el('a', { className: 'repo-link repo-link-live', href: site, text: 'Live site' });
-          links.appendChild(a);
+          links.appendChild(el('a', { className: 'repo-link repo-link-live', href: site, text: 'Live site' }));
         }
         const codeHref = repo.html_url || ('https://github.com/' + USER + '/' + encodeURIComponent(repo.name));
         links.appendChild(el('a', { className: 'repo-link repo-link-code', href: codeHref, text: 'Code' }));
@@ -1084,18 +536,18 @@
           listEl.appendChild(el('p', { className: 'repos-empty', text: 'No public repositories to show right now.' }));
           return;
         }
-        const live = sorted.filter(function (r) { return liveUrl(r); });
+        const liveItems = sorted.filter(function (r) { return liveUrl(r); });
         const codeOnly = sorted.filter(function (r) { return !liveUrl(r); });
 
         function addGroup(title, items) {
           if (!items.length) return;
-          listEl.appendChild(el('h3', { className: 'repos-group', text: title }));
+          listEl.appendChild(el('h2', { className: 'repos-group', text: title }));
           items.forEach(function (repo) {
             listEl.appendChild(card(repo));
           });
         }
 
-        addGroup('Live sites', live);
+        addGroup('Live sites', liveItems);
         addGroup('Code', codeOnly);
       }
 
@@ -1159,6 +611,5 @@
       load();
     })();
   </script>
-
 </body>
 </html>
