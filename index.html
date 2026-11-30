@@ -240,6 +240,186 @@
       font-size: 0.82rem;
       color: #8b949e;
     }
+
+    /* Type scales up on larger screens; layout stays readable on phones */
+    html {
+      font-size: 16px;
+    }
+
+    @media (min-width: 720px) {
+      html { font-size: 17.5px; }
+    }
+
+    @media (min-width: 1100px) {
+      html { font-size: 19px; }
+    }
+
+    .repos-jump {
+      margin: 0 auto 22px auto;
+      font-size: 0.95rem;
+    }
+
+    .repos-jump a {
+      color: #58a6ff;
+      font-weight: bold;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .repos {
+      text-align: left;
+      background: #0d1117;
+      padding: 20px 25px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border-left: 4px solid #58a6ff;
+    }
+
+    .repos h2 {
+      margin-bottom: 8px;
+      color: #58a6ff;
+      font-size: 1.2rem;
+    }
+
+    .repos-lead {
+      color: #8b949e;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .repos-status {
+      font-size: 0.88rem;
+      color: #8b949e;
+      min-height: 1.4em;
+      margin-top: 4px;
+    }
+
+    .repos-status-ok { color: #3fb950; }
+    .repos-status-pending { color: #d29922; }
+    .repos-status-error { color: #ff7b72; }
+
+    .repos-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .repos-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .repos-group {
+      grid-column: 1 / -1;
+      color: #c9d1d9;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 8px 0 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed #30363d;
+    }
+
+    .repos-group:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .repo-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .repo-name {
+      font-size: 1.05rem;
+      color: #58a6ff;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .repo-desc {
+      font-size: 0.92rem;
+      color: #c9d1d9;
+      flex: 1;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .repo-desc-empty {
+      color: #8b949e;
+      font-style: italic;
+    }
+
+    .repo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .repo-link-live {
+      background-color: #238636;
+    }
+
+    .repo-link-code {
+      background-color: #1f6feb;
+    }
+
+    .repo-link:hover,
+    .repo-link:focus-visible {
+      outline: 2px solid #e6edf3;
+      outline-offset: 2px;
+    }
+
+    .repos-empty {
+      grid-column: 1 / -1;
+      color: #8b949e;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      .container {
+        padding: 24px 16px;
+      }
+
+      .repos,
+      .rules {
+        padding: 18px 16px;
+      }
+
+      .shredder-box input[type="text"],
+      .shredder-box #send-btn {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 8px 0 0 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -254,6 +434,8 @@
     <p class="subtitle">
       Welcome to Network Operations. Yes, we know the Wi-Fi is slow. No, it is not DNS. (Okay, it's probably DNS.)
     </p>
+
+    <p class="repos-jump"><a href="#repositories">// Jump to public repository inventory</a></p>
 
     <div class="status-grid">
       <div class="status-box">
@@ -307,6 +489,168 @@
         <li><strong>Step 4:</strong> If it is NOT a P1 outage, packet loss, or free donuts—<strong>leave us the hell alone</strong>.</li>
       </ul>
     </div>
+
+    <section class="repos" id="repositories" aria-labelledby="repos-heading">
+      <h2 id="repos-heading">// Public Repository Inventory</h2>
+      <p class="repos-lead">Public Sip-Coder projects, loaded live from GitHub. If a repository is switched between public and private, this list updates on its own.</p>
+      <p id="repos-status" class="repos-status" role="status">Syncing public inventory from GitHub…</p>
+      <div id="repos-list" class="repos-list"></div>
+      <noscript>
+        <p class="repos-status">JavaScript is off, so this is a static snapshot rather than the live GitHub list.</p>
+        <div class="repos-list">
+        <h3 class="repos-group">Live sites</h3>
+        <article class="repo-card">
+          <h4 class="repo-name">zion-ai-preview</h4>
+          <p class="repo-desc">Preview deployment of Zion AI. Not the live site.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/zion-ai-preview/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/zion-ai-preview">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">adult-101</h4>
+          <p class="repo-desc">Adult 101: one LMS-style hub teaching young adults practical life skills</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/adult-101/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/adult-101">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">Sip-Stack</h4>
+          <p class="repo-desc">Sip Studies Ai Edu teaching stack — Water to Wine experience charts and Source curriculum</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/Sip-Stack/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Sip-Stack">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">bullish-young</h4>
+          <p class="repo-desc">Bullish Young — AI equity research desk (static, hourly Yahoo data)</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/bullish-young/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/bullish-young">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">opportunity-board-web</h4>
+          <p class="repo-desc">Live Opportunity Board Pages host (password-gated app)</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/opportunity-board-web/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/opportunity-board-web">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">frontier-ai-scorecard</h4>
+          <p class="repo-desc">Biweekly frontier AI model capabilities scorecard</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/frontier-ai-scorecard/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/frontier-ai-scorecard">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">Poteto-Stack</h4>
+          <p class="repo-desc">Wine production statechart test — pstack /statechart learning from Lauren (@poteto)</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/Poteto-Stack/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Poteto-Stack">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">airnd-preview</h4>
+          <p class="repo-desc">Unlisted design preview of Ai.Edu PR #1</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/airnd-preview/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/airnd-preview">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">Zen-Noise</h4>
+          <p class="repo-desc">Repository for https://replit.com/@SipStudies/Zen-Noise</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://replit.com/@SipStudies/Zen-Noise">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Zen-Noise">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">jy-dash</h4>
+          <p class="repo-desc repo-desc-empty">No description provided.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/jy-dash/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/jy-dash">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">zisel-jewelry</h4>
+          <p class="repo-desc repo-desc-empty">No description provided.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/zisel-jewelry/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/zisel-jewelry">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">sip-guilds</h4>
+          <p class="repo-desc">Sip Studies beverage guild crawler — WebGL demo</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/sip-guilds/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/sip-guilds">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">gtm-planner</h4>
+          <p class="repo-desc repo-desc-empty">No description provided.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/gtm-planner/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/gtm-planner">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">Application</h4>
+          <p class="repo-desc">Jonathan Yu resume portfolio application site</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://sip-coder.github.io/Application/">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Application">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">Biz-Bookkeeper</h4>
+          <p class="repo-desc">Repository for https://replit.com/@SipStudies/Biz-Bookkeeper</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-live" href="https://replit.com/@SipStudies/Biz-Bookkeeper">Live site</a>
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Biz-Bookkeeper">Code</a>
+          </div>
+        </article>
+        <h3 class="repos-group">Code</h3>
+        <article class="repo-card">
+          <h4 class="repo-name">Rose-Quartz</h4>
+          <p class="repo-desc repo-desc-empty">No description provided.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Rose-Quartz">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">jonathan-yu-application-demo</h4>
+          <p class="repo-desc repo-desc-empty">No description provided.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/jonathan-yu-application-demo">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">sunset-in-monaco-rpg</h4>
+          <p class="repo-desc">a murder mystery developed by vulns</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/sunset-in-monaco-rpg">Code</a>
+          </div>
+        </article>
+        <article class="repo-card">
+          <h4 class="repo-name">Coffee-Index</h4>
+          <p class="repo-desc repo-desc-empty">No description provided.</p>
+          <div class="repo-links">
+            <a class="repo-link repo-link-code" href="https://github.com/Sip-Coder/Coffee-Index">Code</a>
+          </div>
+        </article>
+        </div>
+      </noscript>
+    </section>
 
     <div class="interactive-zone">
       <h3>Think Your Issue Requires Immediate NOC Escalation?</h3>
@@ -407,6 +751,193 @@
     }
   </script>
 
+
+
+  <script>
+    (function () {
+      const USER = 'Sip-Coder';
+      const HOME_REPO = 'sip-coder.github.io';
+      const CACHE_KEY = 'sipcoder-public-repos-v1';
+      const CACHE_TTL_MS = 10 * 60 * 1000;
+      const API_BASE = 'https://api.github.com/users/' + USER + '/repos?per_page=100&sort=updated';
+
+      const listEl = document.getElementById('repos-list');
+      const statusEl = document.getElementById('repos-status');
+      if (!listEl || !statusEl) return;
+
+      function setStatus(text, kind) {
+        statusEl.textContent = text;
+        statusEl.className = 'repos-status' + (kind ? ' repos-status-' + kind : '');
+      }
+
+      function readCache() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.repos) || typeof data.fetchedAt !== 'number') return null;
+          return data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeCache(repos) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ fetchedAt: Date.now(), repos: repos }));
+        } catch (e) {
+          // Ignore quota or private-mode failures.
+        }
+      }
+
+      function isFresh(cache) {
+        return cache && (Date.now() - cache.fetchedAt) < CACHE_TTL_MS;
+      }
+
+      function liveUrl(repo) {
+        if (repo.has_pages) {
+          return 'https://sip-coder.github.io/' + encodeURIComponent(repo.name) + '/';
+        }
+        const home = (repo.homepage || '').trim();
+        const low = home.toLowerCase();
+        if (/^https?:\/\//.test(low) && !/^https?:\/\/(www\.)?github\.com\//.test(low)) {
+          return home;
+        }
+        return null;
+      }
+
+      function filterRepos(repos) {
+        return repos.filter(function (r) {
+          return r && r.name && r.name !== HOME_REPO && !r.archived && !r.fork;
+        });
+      }
+
+      function sortRepos(repos) {
+        return repos.slice().sort(function (a, b) {
+          const aLive = liveUrl(a) ? 0 : 1;
+          const bLive = liveUrl(b) ? 0 : 1;
+          if (aLive !== bLive) return aLive - bLive;
+          const aTime = Date.parse(a.updated_at || '') || 0;
+          const bTime = Date.parse(b.updated_at || '') || 0;
+          return bTime - aTime;
+        });
+      }
+
+      function el(tag, attrs) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (key) {
+            if (key === 'text') node.textContent = attrs[key];
+            else if (key === 'className') node.className = attrs[key];
+            else node.setAttribute(key, attrs[key]);
+          });
+        }
+        return node;
+      }
+
+      function card(repo) {
+        const article = el('article', { className: 'repo-card' });
+        article.appendChild(el('h4', { className: 'repo-name', text: repo.name }));
+        const descText = (repo.description || '').trim();
+        const desc = el('p', {
+          className: descText ? 'repo-desc' : 'repo-desc repo-desc-empty',
+          text: descText || 'No description provided.'
+        });
+        article.appendChild(desc);
+        const links = el('div', { className: 'repo-links' });
+        const site = liveUrl(repo);
+        if (site) {
+          const a = el('a', { className: 'repo-link repo-link-live', href: site, text: 'Live site' });
+          links.appendChild(a);
+        }
+        const codeHref = repo.html_url || ('https://github.com/' + USER + '/' + encodeURIComponent(repo.name));
+        links.appendChild(el('a', { className: 'repo-link repo-link-code', href: codeHref, text: 'Code' }));
+        article.appendChild(links);
+        return article;
+      }
+
+      function render(repos) {
+        listEl.textContent = '';
+        const sorted = sortRepos(filterRepos(repos));
+        if (!sorted.length) {
+          listEl.appendChild(el('p', { className: 'repos-empty', text: 'No public repositories to show right now.' }));
+          return;
+        }
+        const live = sorted.filter(function (r) { return liveUrl(r); });
+        const codeOnly = sorted.filter(function (r) { return !liveUrl(r); });
+
+        function addGroup(title, items) {
+          if (!items.length) return;
+          listEl.appendChild(el('h3', { className: 'repos-group', text: title }));
+          items.forEach(function (repo) {
+            listEl.appendChild(card(repo));
+          });
+        }
+
+        addGroup('Live sites', live);
+        addGroup('Code', codeOnly);
+      }
+
+      async function fetchAllRepos() {
+        const all = [];
+        let page = 1;
+        while (page <= 10) {
+          const res = await fetch(API_BASE + '&page=' + page, {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) {
+            const err = new Error('GitHub API returned ' + res.status);
+            err.status = res.status;
+            throw err;
+          }
+          const batch = await res.json();
+          if (!Array.isArray(batch)) throw new Error('Unexpected GitHub API response');
+          all.push.apply(all, batch);
+          if (batch.length < 100) break;
+          page += 1;
+        }
+        return all;
+      }
+
+      function minutesAgo(ts) {
+        const mins = Math.max(1, Math.round((Date.now() - ts) / 60000));
+        return mins === 1 ? '1 minute ago' : mins + ' minutes ago';
+      }
+
+      async function load() {
+        const cache = readCache();
+        if (isFresh(cache)) {
+          render(cache.repos);
+          setStatus('Inventory loaded from cache (refreshes at most every 10 minutes).', 'ok');
+          return;
+        }
+
+        if (cache && cache.repos.length) {
+          render(cache.repos);
+          setStatus('Showing cached inventory while checking GitHub…', 'pending');
+        } else {
+          setStatus('Syncing public inventory from GitHub…', 'pending');
+        }
+
+        try {
+          const repos = await fetchAllRepos();
+          writeCache(repos);
+          render(repos);
+          const n = filterRepos(repos).length;
+          setStatus('Inventory synced from GitHub — ' + n + ' public ' + (n === 1 ? 'repository' : 'repositories') + '.', 'ok');
+        } catch (e) {
+          if (cache && cache.repos.length) {
+            render(cache.repos);
+            setStatus('GitHub could not be reached. Showing the last cached list from ' + minutesAgo(cache.fetchedAt) + '.', 'error');
+          } else {
+            setStatus('Could not load repositories from GitHub right now. Try refreshing in a little while.', 'error');
+          }
+        }
+      }
+
+      load();
+    })();
+  </script>
 
 </body>
 </html>
