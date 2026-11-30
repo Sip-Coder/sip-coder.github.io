@@ -252,6 +252,168 @@
       outline-offset: 3px;
     }
 
+
+    .site-frame {
+      width: 100%;
+      height: 300px;
+      display: grid;
+      grid-template-rows: 28px 1fr;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #081926;
+      border: 1px solid rgba(159, 218, 245, 0.2);
+    }
+
+    .site-frame:fullscreen,
+    .site-frame:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: 0;
+    }
+
+    .site-frame__bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      color: rgba(217, 247, 255, 0.72);
+      background: #081926;
+      font-size: 9px;
+      min-height: 28px;
+    }
+
+    .site-frame__bar i {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #7f96a2;
+      flex-shrink: 0;
+    }
+
+    .site-frame__url {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      color: rgba(217, 247, 255, 0.72);
+      font-weight: 400;
+      text-overflow: ellipsis;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-frame__bar button {
+      border: 0;
+      padding: 0 2px;
+      background: none;
+      color: rgba(217, 247, 255, 0.72);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 9px;
+      white-space: nowrap;
+      min-height: 28px;
+    }
+
+    .site-frame__url:hover,
+    .site-frame__url:focus-visible,
+    .site-frame__bar button:hover,
+    .site-frame__bar button:focus-visible {
+      color: #fff1d1;
+      outline: none;
+    }
+
+    .site-frame__bar button:focus-visible,
+    .site-frame__url:focus-visible {
+      outline: 2px solid rgba(159, 218, 245, 0.92);
+      outline-offset: 2px;
+    }
+
+    .site-frame__viewport {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      background: #071319;
+    }
+
+    .site-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+      pointer-events: auto;
+    }
+
+    .site-frame__fallback,
+    .site-frame__prompt {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 12px;
+      height: 100%;
+      padding: 24px;
+      color: var(--ink-soft);
+      background: #071319;
+      text-align: center;
+    }
+
+    .site-frame__fallback p,
+    .site-frame__prompt p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      max-width: 36ch;
+    }
+
+    .site-frame__fallback code {
+      font-size: 0.75rem;
+      color: var(--gold-soft);
+    }
+
+    .site-frame__fallback a,
+    .site-frame__prompt button {
+      color: #102934;
+      background: linear-gradient(115deg, #f8e6b4, #e6be67);
+      border: 1px solid #ffe7a8;
+      border-radius: 13px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-family: Outfit, "Trebuchet MS", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-frame__fallback a:hover,
+    .site-frame__fallback a:focus-visible,
+    .site-frame__prompt button:hover,
+    .site-frame__prompt button:focus-visible {
+      filter: brightness(1.06);
+      outline: 3px solid rgba(159, 218, 245, 0.92);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .site-frame {
+        height: 260px;
+      }
+
+      .site-frame__bar {
+        min-height: 44px;
+        font-size: 11px;
+      }
+
+      .site-frame__bar button {
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 11px;
+      }
+    }
+
     .repos-empty {
       grid-column: 1 / -1;
       color: var(--muted);
@@ -510,8 +672,160 @@
         return node;
       }
 
+
+      function normalizeUrl(url) {
+        return (url || '').trim().replace(/\/+$/, '');
+      }
+
+      // Pre-checked: these homepage URLs return 404 and send X-Frame-Options: DENY.
+      const UNAVAILABLE_PREVIEWS = {
+        'https://replit.com/@SipStudies/Zen-Noise': 'This live site could not be previewed because the page is unavailable.',
+        'https://replit.com/@SipStudies/Biz-Bookkeeper': 'This live site could not be previewed because the page is unavailable.'
+      };
+
+      function isUnavailablePreview(url) {
+        return Object.prototype.hasOwnProperty.call(UNAVAILABLE_PREVIEWS, normalizeUrl(url));
+      }
+
+      function isCoarseMobile() {
+        return window.matchMedia('(max-width: 700px)').matches;
+      }
+
+      function isBlankFrame(frame) {
+        try {
+          const href = frame.contentWindow && frame.contentWindow.location.href ? frame.contentWindow.location.href : '';
+          return href === '' || href === 'about:blank';
+        } catch (e) {
+          // Cross-origin access throws when the remote document actually loaded.
+          return false;
+        }
+      }
+
+      function showFallback(viewport, openHref, message) {
+        viewport.textContent = '';
+        const box = el('div', { className: 'site-frame__fallback' });
+        box.setAttribute('role', 'status');
+        const p = el('p');
+        p.innerHTML = message;
+        box.appendChild(p);
+        box.appendChild(el('a', { href: openHref, text: 'Open live site' }));
+        const link = box.querySelector('a');
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        viewport.appendChild(box);
+      }
+
+      function blockedMessage() {
+        return 'This live site refused to load in an embedded frame (likely <code>X-Frame-Options</code> or <code>frame-ancestors</code>).';
+      }
+
+      function createSiteFrame(url, title) {
+        const frame = el('div', { className: 'site-frame' });
+        frame.setAttribute('data-website-preview', '');
+
+        const bar = el('div', { className: 'site-frame__bar' });
+        bar.appendChild(el('i'));
+        bar.appendChild(el('i'));
+        bar.appendChild(el('i'));
+        bar.querySelectorAll('i').forEach(function (dot) { dot.setAttribute('aria-hidden', 'true'); });
+        const urlLink = el('a', { className: 'site-frame__url', href: url, text: url, title: url });
+        urlLink.target = '_blank';
+        urlLink.rel = 'noreferrer';
+        bar.appendChild(urlLink);
+        const fullBtn = el('button', { text: 'Fullscreen' });
+        fullBtn.type = 'button';
+        bar.appendChild(fullBtn);
+
+        const viewport = el('div', { className: 'site-frame__viewport' });
+        frame.appendChild(bar);
+        frame.appendChild(viewport);
+
+        let iframe = null;
+        let status = 'idle';
+
+        async function toggleFullscreen() {
+          if (document.fullscreenElement === frame) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            return;
+          }
+          if (status === 'idle' || status === 'prompt') {
+            loadFrame();
+          }
+          if (frame.requestFullscreen) {
+            try { await frame.requestFullscreen(); } catch (e) { /* ignore */ }
+          }
+        }
+        fullBtn.addEventListener('click', function () { void toggleFullscreen(); });
+
+        function markReadyOrBlocked() {
+          if (!iframe) return;
+          if (isBlankFrame(iframe)) {
+            status = 'blocked';
+            showFallback(viewport, url, blockedMessage());
+            iframe = null;
+          } else {
+            status = 'ready';
+          }
+        }
+
+        function loadFrame() {
+          if (status === 'loading' || status === 'ready' || status === 'blocked' || status === 'unavailable') return;
+          status = 'loading';
+          viewport.textContent = '';
+          iframe = document.createElement('iframe');
+          iframe.title = title;
+          iframe.loading = 'lazy';
+          iframe.referrerPolicy = 'no-referrer-when-downgrade';
+          iframe.allow = 'autoplay; clipboard-write; fullscreen';
+          iframe.allowFullscreen = true;
+          iframe.addEventListener('load', function () {
+            window.setTimeout(markReadyOrBlocked, 300);
+          });
+          iframe.addEventListener('error', function () {
+            status = 'blocked';
+            showFallback(viewport, url, blockedMessage());
+            iframe = null;
+          });
+          iframe.src = url;
+          viewport.appendChild(iframe);
+        }
+
+        function showPrompt() {
+          status = 'prompt';
+          viewport.textContent = '';
+          const box = el('div', { className: 'site-frame__prompt' });
+          box.appendChild(el('p', { text: 'Tap to load a live preview of this site.' }));
+          const btn = el('button', { text: 'Load preview' });
+          btn.type = 'button';
+          btn.addEventListener('click', loadFrame);
+          box.appendChild(btn);
+          viewport.appendChild(box);
+        }
+
+        if (isUnavailablePreview(url)) {
+          status = 'unavailable';
+          showFallback(viewport, url, UNAVAILABLE_PREVIEWS[normalizeUrl(url)]);
+          return frame;
+        }
+
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            io.disconnect();
+            if (isCoarseMobile()) showPrompt();
+            else loadFrame();
+          });
+        }, { rootMargin: '250px 0px', threshold: 0.01 });
+        io.observe(frame);
+        return frame;
+      }
+
       function card(repo) {
         const article = el('article', { className: 'repo-card' });
+        const site = liveUrl(repo);
+        if (site) {
+          article.appendChild(createSiteFrame(site, repo.name + ' live preview'));
+        }
         article.appendChild(el('h3', { className: 'repo-name', text: repo.name }));
         const descText = (repo.description || '').trim();
         article.appendChild(el('p', {
@@ -519,7 +833,6 @@
           text: descText || 'No description provided.'
         }));
         const links = el('div', { className: 'repo-links' });
-        const site = liveUrl(repo);
         if (site) {
           links.appendChild(el('a', { className: 'repo-link repo-link-live', href: site, text: 'Live site' }));
         }
@@ -528,6 +841,7 @@
         article.appendChild(links);
         return article;
       }
+
 
       function render(repos) {
         listEl.textContent = '';
