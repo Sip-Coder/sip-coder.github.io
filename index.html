@@ -253,23 +253,58 @@
     }
 
 
+    /* Portrait, phone-shaped preview: the embedded site renders at 390x844
+       (9:19.5) and is scaled down to fit the frame's width. */
     .site-frame {
-      width: 100%;
-      height: 300px;
+      --phone-w: 390px;
+      --phone-h: 844px;
+      --preview-scale: 0.7;
+      width: min(100%, 320px);
+      align-self: center;
+      height: auto;
       display: grid;
-      grid-template-rows: 28px 1fr;
+      grid-template-rows: auto auto;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 22px;
       background: #081926;
       border: 1px solid rgba(159, 218, 245, 0.2);
+      box-shadow: 0 0 0 3px rgba(4, 11, 18, 0.55), 0 10px 26px rgba(0, 0, 0, 0.35);
+      /* Keep a long address in the chrome bar from widening the frame or the card grid. */
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .site-frame:fullscreen,
     .site-frame:-webkit-full-screen {
       width: 100vw;
       height: 100vh;
+      max-width: none;
       border-radius: 0;
       border: 0;
+      box-shadow: none;
+      /* Fullscreen keeps its original behavior: the site fills the screen at the
+         screen's own size (no phone-shaped scaling). */
+      grid-template-rows: auto 1fr;
+    }
+
+    .site-frame:fullscreen .site-frame__viewport,
+    .site-frame:-webkit-full-screen .site-frame__viewport {
+      aspect-ratio: auto;
+    }
+
+    .site-frame:fullscreen .site-frame__stage,
+    .site-frame:-webkit-full-screen .site-frame__stage {
+      left: 0;
+      right: 0;
+      transform: none;
+      width: 100%;
+    }
+
+    .site-frame:fullscreen iframe,
+    .site-frame:-webkit-full-screen iframe {
+      width: 100%;
+      height: 100%;
+      transform: none;
     }
 
     .site-frame__bar {
@@ -281,6 +316,7 @@
       background: #081926;
       font-size: 9px;
       min-height: 28px;
+      min-width: 0;
     }
 
     .site-frame__bar i {
@@ -333,15 +369,32 @@
       min-height: 0;
       overflow: hidden;
       background: #071319;
+      aspect-ratio: 390 / 844;
+    }
+
+    /* Stage sized to the scaled 390x844 phone screen. */
+    .site-frame__stage {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(var(--phone-w) * var(--preview-scale));
+      overflow: hidden;
     }
 
     .site-frame iframe {
       display: block;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--phone-w);
+      height: var(--phone-h);
       border: 0;
       background: #fff;
       pointer-events: auto;
+      transform-origin: 0 0;
+      transform: scale(var(--preview-scale));
     }
 
     .site-frame__fallback,
@@ -399,7 +452,7 @@
 
     @media (max-width: 700px) {
       .site-frame {
-        height: 260px;
+        width: min(100%, 340px);
       }
 
       .site-frame__bar {
@@ -715,8 +768,8 @@
         }
       }
 
-      function showFallback(viewport, openHref, message) {
-        viewport.textContent = '';
+      function showFallback(container, openHref, message) {
+        container.textContent = '';
         const box = el('div', { className: 'site-frame__fallback' });
         box.setAttribute('role', 'status');
         const p = el('p');
@@ -726,7 +779,7 @@
         const link = box.querySelector('a');
         link.target = '_blank';
         link.rel = 'noreferrer';
-        viewport.appendChild(box);
+        container.appendChild(box);
       }
 
       function blockedMessage() {
@@ -751,8 +804,26 @@
         bar.appendChild(fullBtn);
 
         const viewport = el('div', { className: 'site-frame__viewport' });
+        const stage = el('div', { className: 'site-frame__stage' });
+        viewport.appendChild(stage);
         frame.appendChild(bar);
         frame.appendChild(viewport);
+
+        // Scale the 390px-wide phone viewport to the stage's rendered width.
+        function updatePreviewScale() {
+          const w = viewport.clientWidth;
+          const h = viewport.clientHeight;
+          if (w > 0 && h > 0) {
+            frame.style.setProperty('--preview-scale', String(Math.min(w / 390, h / 844)));
+          }
+        }
+        if (window.ResizeObserver) {
+          new ResizeObserver(updatePreviewScale).observe(viewport);
+        } else {
+          window.addEventListener('resize', updatePreviewScale);
+        }
+        document.addEventListener('fullscreenchange', updatePreviewScale);
+        document.addEventListener('webkitfullscreenchange', updatePreviewScale);
 
         let iframe = null;
         let status = 'idle';
@@ -775,7 +846,7 @@
           if (!iframe) return;
           if (isBlankFrame(iframe)) {
             status = 'blocked';
-            showFallback(viewport, url, blockedMessage());
+            showFallback(stage, url, blockedMessage());
             iframe = null;
           } else {
             status = 'ready';
@@ -785,7 +856,7 @@
         function loadFrame() {
           if (status === 'loading' || status === 'ready' || status === 'blocked' || status === 'unavailable') return;
           status = 'loading';
-          viewport.textContent = '';
+          stage.textContent = '';
           iframe = document.createElement('iframe');
           iframe.title = title;
           iframe.loading = 'lazy';
@@ -797,28 +868,29 @@
           });
           iframe.addEventListener('error', function () {
             status = 'blocked';
-            showFallback(viewport, url, blockedMessage());
+            showFallback(stage, url, blockedMessage());
             iframe = null;
           });
           iframe.src = url;
-          viewport.appendChild(iframe);
+          stage.appendChild(iframe);
+          updatePreviewScale();
         }
 
         function showPrompt() {
           status = 'prompt';
-          viewport.textContent = '';
+          stage.textContent = '';
           const box = el('div', { className: 'site-frame__prompt' });
           box.appendChild(el('p', { text: 'Tap to load a live preview of this site.' }));
           const btn = el('button', { text: 'Load preview' });
           btn.type = 'button';
           btn.addEventListener('click', loadFrame);
           box.appendChild(btn);
-          viewport.appendChild(box);
+          stage.appendChild(box);
         }
 
         if (isUnavailablePreview(url)) {
           status = 'unavailable';
-          showFallback(viewport, url, UNAVAILABLE_PREVIEWS[normalizeUrl(url)]);
+          showFallback(stage, url, UNAVAILABLE_PREVIEWS[normalizeUrl(url)]);
           return frame;
         }
 
